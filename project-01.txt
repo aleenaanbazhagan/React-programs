@@ -1,0 +1,160 @@
+import React, { useState } from 'react';
+
+const App = () => {
+  const [expenses, setExpenses] = useState([]);
+  const [title, setTitle] = useState('');
+  const [amount, setAmount] = useState('');
+
+  const addExpense = (e) => {
+    e.preventDefault();
+    if (!title || !amount) return;
+
+    const newExpense = {
+      id: Date.now(),
+      title,
+      amount: parseFloat(amount),
+      date: new Date().toLocaleDateString(),
+    };
+
+    setExpenses([newExpense, ...expenses]);
+    setTitle('');
+    setAmount('');
+  };
+
+  const deleteExpense = (id) => {
+    setExpenses(expenses.filter(exp => exp.id !== id));
+  };
+
+  return (
+    <div style={{ maxWidth: '500px', margin: '50px auto', fontFamily: 'Arial' }}>
+      <h2>Expense Tracker</h2>
+
+      <form onSubmit={addExpense} style={{ marginBottom: '20px' }}>
+        <input
+          type="text"
+          placeholder="Expense Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          style={{ padding: '5px', marginRight: '10px' }}
+        />
+        <input
+          type="number"
+          placeholder="Amount"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          style={{ padding: '5px', marginRight: '10px' }}
+        />
+        <button type="submit" style={{ padding: '5px 10px' }}>Add</button>
+      </form>
+
+      <ul style={{ listStyle: 'none', padding: 0 }}>
+        {expenses.map(exp => (
+          <li key={exp.id} style={{ marginBottom: '10px', borderBottom: '1px solid #ccc', paddingBottom: '5px' }}>
+            <strong>{exp.title}</strong> - ${exp.amount.toFixed(2)} <em>({exp.date})</em>
+            <button
+              onClick={() => deleteExpense(exp.id)}
+              style={{ marginLeft: '10px', padding: '2px 5px', color: 'white', background: 'red', border: 'none', borderRadius: '3px' }}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default App;
+
+/* App.css */
+
+body {
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+form input:focus {
+  border-color: #007bff;
+}
+
+form button {
+  padding: 8px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee;
+}
+
+li strong {
+  color: #333;
+}
+
+li em {
+  color: #777;
+  font-size: 12px;
+}
+
+li button {
+  padding: 4px 8px;
+  color: white;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+li button:hover {
+  background-color: #a71d2a;
+}

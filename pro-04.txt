@@ -1,0 +1,74 @@
+
+program-09
+import { useState } from 'react'
+import "./Box.css";
+
+function App() {
+  const [condition,setcondition] = useState (true);
+
+  return (
+    <>
+    <div className={condition ? "light":"dark"}>
+      <button onClick={()=> setcondition(!condition)}>Toggle</button>
+      <h1>Them Toggle</h1>
+      <p>
+      In React, you can create a custom paragraph component to 
+      encapsulate styling, behavior, and props while still 
+      supporting all native 
+      attributes. This is especially useful when you want
+      consistent typography across your app.
+      </p>
+    </div>
+    </>
+  )
+}
+
+export default App
+
+.light{
+    border: 2pxn solid red;
+    color:red;
+    padding: 20px;
+    height:250px ;
+    width: 300px;
+}
+.dark{
+    border: 2px solid red;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    height: 250px;
+    width: 300px;
+}
+
+program-04
+import { useState } from "react";
+
+function App() {
+  const [color, setColor] = useState("white");
+
+  return (
+    <div
+      style={{
+        height: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: color,
+      }}
+    >
+      <h2>Click a button to change color</h2>
+
+      <div style={{ display: "flex", gap: "10px" }}>
+        <button onClick={() => setColor("red")}>Red</button>
+        <button onClick={() => setColor("green")}>Green</button>
+        <button onClick={() => setColor("blue")}>Blue</button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+
